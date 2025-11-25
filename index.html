@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상관관계 프로젝트 - 연구 계획서 작성 가이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', Arial, sans-serif;
+            background-color: #f1f3f4;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .document {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 70px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            min-height: 1000px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #34a853;
+        }
+        
+        .header h1 {
+            color: #34a853;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #5f6368;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #34a853;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        .intro-box {
+            background: #e6f4ea;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #34a853;
+        }
+        
+        .intro-box h3 {
+            color: #137333;
+            margin-bottom: 15px;
+        }
+        
+        .intro-box ul {
+            margin-left: 20px;
+            color: #202124;
+        }
+        
+        .section {
+            margin: 40px 0;
+            page-break-inside: avoid;
+        }
+        
+        .section-number {
+            display: inline-block;
+            background: #34a853;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+        
+        .section-title {
+            display: inline-block;
+            color: #202124;
+            font-size: 1.6em;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+        
+        .writing-guide {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #fbbc04;
+        }
+        
+        .writing-guide h4 {
+            color: #ea8600;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .example-box {
+            background: white;
+            border: 2px solid #34a853;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .example-box h4 {
+            color: #34a853;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .example-box::before {
+            content: "✏️ 작성 예시";
+            display: block;
+            font-weight: bold;
+            color: #137333;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .bad-example {
+            background: #fce8e6;
+            border: 2px solid #ea4335;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .bad-example::before {
+            content: "❌ 피해야 할 표현";
+            display: block;
+            font-weight: bold;
+            color: #c5221f;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .tips-box {
+            background: #fff8e1;
+            border-left: 5px solid #f9ab00;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .tips-box h4 {
+            color: #ea8600;
+            margin-bottom: 10px;
+        }
+        
+        .step-card {
+            background: white;
+            border: 2px solid #dadce0;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .step-card h4 {
+            color: #4285f4;
+            margin-bottom: 10px;
+        }
+        
+        .template-box {
+            background: #e8f0fe;
+            border: 2px dashed #4285f4;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+        }
+        
+        .template-box::before {
+            content: "📝 작성 템플릿 (이대로 따라 쓰세요)";
+            display: block;
+            font-family: 'Noto Sans KR', Arial, sans-serif;
+            font-weight: bold;
+            color: #1967d2;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        .highlight {
+            background: #fff59d;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .question-prompt {
+            background: #f1f3f4;
+            padding: 15px;
+            border-left: 4px solid #5f6368;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .checklist {
+            background: white;
+            border: 2px solid #34a853;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #34a853;
+            border-radius: 4px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            background: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table th {
+            background: #34a853;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 12px;
+            border: 1px solid #dadce0;
+            background: white;
+        }
+        
+        .sentence-starters {
+            background: #e8f0fe;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .sentence-starters h4 {
+            color: #1967d2;
+            margin-bottom: 15px;
+        }
+        
+        .sentence-starters ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .sentence-starters li {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 4px;
+            border-left: 4px solid #4285f4;
+        }
+        
+        .final-checklist {
+            background: linear-gradient(135deg, #34a853 0%, #4285f4 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+        
+        .final-checklist h3 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .final-checklist ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .final-checklist li {
+            padding: 10px 10px 10px 35px;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .final-checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .document {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <div class="header">
+            <h1>📋 상관관계 프로젝트 연구 계획서</h1>
+            <p class="subtitle">주제 선정 이유 · 가설 설정 · 데이터 수집 계획</p>
+            <span class="badge">Google Docs 작성 가이드</span>
+        </div>
+        
+        <div class="intro-box">
+            <h3>🎯 이 문서를 작성하는 이유</h3>
+            <ul>
+                <li><strong>연구의 방향을 명확히</strong> 하기 위해서</li>
+                <li><strong>체계적인 데이터 수집</strong>을 위해서</li>
+                <li><strong>나중에 결과를 쓸 때</strong> 이 문서를 참고하게 돼요</li>
+                <li><strong>웹페이지 제작 시</strong> 이 내용이 그대로 들어가요</li>
+            </ul>
+        </div>
+        
+        <div class="tips-box">
+            <h4>📌 Google Docs 작성 방법</h4>
+            <ol style="margin-left: 20px;">
+                <li>Google Classroom에서 "연구계획서 템플릿" 파일을 복사하세요</li>
+                <li>파일 이름을 "<strong>○모둠_연구계획서</strong>"로 변경하세요</li>
+                <li>모둠원 모두를 <strong>편집자로 공유</strong>하세요</li>
+                <li>각 섹션별로 <strong>함께 작성</strong>하세요 (실시간 협업!)</li>
+                <li>작성하면서 자동 저장되니 걱정 마세요</li>
+            </ol>
+        </div>
+        
+        <!-- SECTION 1 -->
+        <div class="section">
+            <div style="margin-bottom: 30px;">
+                <span class="section-number">1</span>
+                <span class="section-title">연구 주제 및 동기</span>
+            </div>
+            
+            <div class="writing-guide">
+                <h4>✍️ 무엇을 쓰나요?</h4>
+                <ol style="margin-left: 20px;">
+                    <li>우리가 선택한 주제가 무엇인지</li>
+                    <li>왜 이 주제를 선택했는지 (개인적 경험, 궁금증)</li>
+                    <li>이 주제가 왜 중요하고 의미있는지</li>
+                    <li>우리가 무엇을 알아내고 싶은지</li>
+                </ol>
+            </div>
+            
+            <div class="template-box">
+<strong>[제목]</strong> _____________________ (와)과 _____________________ 의 관계
+
+<strong>[연구 동기 - 3~5문장]</strong>
+
+우리는 평소에 _______________________________________________.
+(일상에서 경험한 것, 궁금했던 것)
+
+그래서 ___________________________________________________.
+(어떤 의문을 갖게 되었는지)
+
+특히 ____________________________________________________.
+(구체적인 상황이나 사례)
+
+이 주제는 __________________________ 때문에 중요하다고 생각한다.
+(중요한 이유)
+
+따라서 우리는 ____________________________________________.
+(무엇을 알아내고 싶은지)
+            </div>
+            
+            <div class="example-box">
+                <h4>📱 게임 시간과 수면 시간의 관계</h4>
+                
+                <p><strong>[연구 동기]</strong></p>
+                <p style="margin-top: 15px; line-height: 2;">
+                우리는 평소에 밤늦게까지 게임을 하고 다음 날 학교에서 졸린 경험이 많았다. 
+                그래서 게임 시간이 수면에 정말 영향을 주는지 궁금했다. 
+                특히 부모님들은 "게임 때문에 잠을 못 잔다"고 말씀하시는데, 
+                실제로 우리 또래 친구들의 데이터로 이것을 확인해보고 싶었다. 
+                이 주제는 청소년의 건강과 직결되어 있기 때문에 중요하다고 생각한다. 
+                따라서 우리는 게임 시간과 수면 시간 사이에 어떤 관계가 있는지 알아내고 싶다.
+                </p>
+            </div>
+            
+            <div class="example-box">
+                <h4>🏃 운동 시간과 스트레스 점수의 관계</h4>
+                
+                <p><strong>[연구 동기]</strong></p>
+                <p style="margin-top: 15px; line-height: 2;">
+                우리는 평소에 시험 기간에 스트레스를 많이 받는다. 
+                그런데 농구를 하고 나면 기분이 좋아지는 것을 느꼈다. 
+                그래서 운동이 정말 스트레스를 줄여주는지 궁금했다. 
+                특히 요즘 중학생들이 학업 스트레스를 많이 받는다는 뉴스를 본 적이 있다. 
+                이 주제는 우리의 정신 건강에 도움이 될 수 있기 때문에 중요하다고 생각한다. 
+                따라서 우리는 운동 시간이 늘어나면 스트레스가 실제로 감소하는지 알아내고 싶다.
+                </p>
+            </div>
+            
+            <div class="bad-example">
+                <p>"우리는 게임과 수면에 대해 연구하고 싶다."</p>
+                <p style="margin-top: 10px; color: #c5221f;">
+                    → <strong>문제점:</strong> 너무 짧고, 왜 이 주제를 선택했는지 이유가 없음
+                </p>
+            </div>
+            
+            <div class="sentence-starters">
+                <h4>💬 문장 시작 도우미 (막힐 때 사용하세요)</h4>
+                <ul>
+                    <li><strong>경험:</strong> "우리는 평소에 ~한 경험이 있다"</li>
+                    <li><strong>궁금증:</strong> "그래서 ~인지 궁금했다"</li>
+                    <li><strong>구체적 사례:</strong> "특히 ~할 때..."</li>
+                    <li><strong>중요성:</strong> "이 주제는 ~때문에 중요하다"</li>
+                    <li><strong>목적:</strong> "따라서 우리는 ~을 알아내고 싶다"</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- SECTION 2 -->
+        <div class="section">
+            <div style="margin-bottom: 30px;">
+                <span class="section-number">2</span>
+                <span class="section-title">이론적 배경</span>
+            </div>
+            
+            <div class="writing-guide">
+                <h4>✍️ 무엇을 쓰나요?</h4>
+                <ol style="margin-left: 20px;">
+                    <li>우리 주제와 관련된 과학적 지식이나 이론</li>
+                    <li>인터넷이나 책에서 찾은 관련 정보</li>
+                    <li>다른 사람들의 비슷한 연구 (있다면)</li>
+                </ol>
+            </div>
+            
+            <div class="tips-box">
+                <h4>🔍 자료 찾는 방법</h4>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Google 검색:</strong> "청소년 게임 수면 연구", "운동 스트레스 효과" 등</li>
+                    <li><strong>과학 교과서:</strong> 관련 단원 찾아보기</li>
+                    <li><strong>신뢰할 만한 사이트:</strong> 건강관련 정부 기관, 과학 잡지 등</li>
+                </ul>
+            </div>
+            
+            <div class="template-box">
+<strong>[이론적 배경 - 2~4문장]</strong>
+
+____________________에 관한 연구에 따르면, ________________________.
+(출처)                                      (주요 내용)
+
+과학적으로 _____________________________________________________.
+(과학적 원리나 메커니즘)
+
+또한 __________________________________________________________.
+(추가 정보)
+
+이러한 이론을 바탕으로 우리는 __________________________________.
+(우리 연구와의 연결)
+            </div>
+            
+            <div class="example-box">
+                <h4>게임과 수면 주제의 이론적 배경</h4>
+                <p style="line-height: 2;">
+                질병관리청의 청소년 건강조사에 따르면, 
+                디지털 기기 사용 시간이 긴 청소년일수록 수면 시간이 짧은 것으로 나타났다. 
+                과학적으로 스마트폰이나 게임기에서 나오는 블루라이트는 
+                수면 호르몬인 멜라토닌의 분비를 방해하여 잠들기 어렵게 만든다. 
+                또한 게임의 자극적인 내용은 뇌를 각성 상태로 유지시켜 
+                게임을 끝낸 후에도 쉽게 잠들지 못하게 한다. 
+                이러한 이론을 바탕으로 우리는 실제 중학생 데이터를 통해 
+                이 관계를 확인해보고자 한다.
+                </p>
+            </div>
+            
+            <div class="example-box">
+                <h4>운동과 스트레스 주제의 이론적 배경</h4>
+                <p style="line-height: 2;">
+                대한스포츠의학회의 연구에 따르면, 
+                규칙적인 운동은 스트레스 호르몬인 코르티솔을 감소시킨다고 한다. 
+                과학적으로 운동을 하면 엔도르핀이라는 '행복 호르몬'이 분비되어 
+                기분이 좋아지고 스트레스가 줄어든다. 
+                또한 운동 중에는 부정적인 생각에서 벗어나 
+                집중할 수 있어 심리적 안정감을 준다. 
+                이러한 이론을 바탕으로 우리는 청소년의 운동 시간과 
+                스트레스 수준 사이의 관계를 조사하고자 한다.
+                </p>
+            </div>
+            
+            <div class="tips-box">
+                <h4>⚠️ 출처를 밝히는 방법</h4>
+                <p style="margin: 10px 0;">자료를 인용할 때는 꼭 출처를 밝혀야 해요:</p>
+                <ul style="margin-left: 20px;">
+                    <li>"질병관리청의 연구에 따르면..."</li>
+                    <li>"○○○ 교수의 논문에서는..."</li>
+                    <li>"대한의학회 자료에 의하면..."</li>
+                </ul>
+                <p style="margin-top: 10px; color: #ea4335;">
+                    <strong>주의:</strong> 인터넷에서 복사-붙여넣기는 절대 안 돼요! 
+                    읽고 이해한 후 자기 말로 다시 써야 합니다.
+                </p>
+            </div>
+        </div>
+        
+        <!-- SECTION 3 -->
+        <div class="section">
+            <div style="margin-bottom: 30px;">
+                <span class="section-number">3</span>
+                <span class="section-title">연구 가설</span>
+            </div>
+            
+            <div class="writing-guide">
+                <h4>✍️ 가설이란?</h4>
+                <p style="margin: 10px 0;">
+                가설은 <strong>"이렇게 될 것이다"</strong>라고 예상하는 것이에요. 
+                데이터를 모으기 전에 우리의 예측을 먼저 적어두는 거죠.
+                </p>
+            </div>
+            
+            <div class="template-box">
+<strong>[가설 - 1~2문장]</strong>
+
+<span class="highlight">[독립변수]</span>가 증가할수록 <span class="highlight">[종속변수]</span>는 증가/감소할 것이다.
+
+또는
+
+<span class="highlight">[독립변수]</span>와 <span class="highlight">[종속변수]</span> 사이에는 양/음의 상관관계가 있을 것이다.
+            </div>
+            
+            <div class="example-box">
+                <h4>올바른 가설 표현</h4>
+                
+                <p><strong>예시 1 (게임-수면):</strong></p>
+                <p style="margin: 10px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #34a853;">
+                평일 게임 플레이 시간이 길수록 하루 평균 수면 시간은 짧을 것이다.
+                </p>
+                
+                <p style="margin-top: 20px;"><strong>예시 2 (운동-스트레스):</strong></p>
+                <p style="margin: 10px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #34a853;">
+                주간 운동 시간이 많을수록 스트레스 자가 진단 점수는 낮을 것이다.
+                </p>
+                
+                <p style="margin-top: 20px;"><strong>예시 3 (공부시간-성적):</strong></p>
+                <p style="margin: 10px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #34a853;">
+                하루 평균 자기주도학습 시간과 수학 모의고사 점수 사이에는 
+                양의 상관관계가 있을 것이다.
+                </p>
+            </div>
+            
+            <div class="bad-example">
+                <p>"게임을 하면 잠을 못 잘 것 같다."</p>
+                <p style="margin-top: 10px; color: #c5221f;">
+                    → <strong>문제점:</strong> 애매하고 구체적이지 않음. 
+                    "증가/감소"처럼 명확한 방향이 없음
+                </p>
+                
+                <p style="margin-top: 15px;">"게임 시간과 수면 시간의 관계를 알아볼 것이다."</p>
+                <p style="margin-top: 10px; color: #c5221f;">
+                    → <strong>문제점:</strong> 이건 연구 목적이지 가설이 아님. 
+                    가설은 예상 결과를 적어야 함
+                </p>
+            </div>
+            
+            <div class="tips-box">
+                <h4>💡 가설 작성 팁</h4>
+                <ul style="margin-left: 20px;">
+                    <li><strong>양의 상관:</strong> "~할수록 ~할 것이다" (같은 방향)</li>
+                    <li><strong>음의 상관:</strong> "~할수록 ~하지 않을 것이다" (반대 방향)</li>
+                    <li>변수를 정확한 이름으로 쓰기</li>
+                    <li>단위까지 명확히 하기</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- SECTION 4 -->
+        <div class="section">
+            <div style="margin-bottom: 30px;">
+                <span class="section-number">4</span>
+                <span class="section-title">변수 정의</span>
+            </div>
+            
+            <div class="writing-guide">
+                <h4>✍️ 무엇을 쓰나요?</h4>
+                <p style="margin: 10px 0;">
+                독립변수와 종속변수를 정확하게 정의하고, 어떻게 측정할지 구체적으로 설명해요.
+                </p>
+            </div>
+            
+            <div class="template-box">
+<strong>[독립변수 (원인)]</strong>
+• 변수명: _____________________
+• 정의: _____________________
+• 측정 단위: _____________________
+• 측정 방법: _____________________
+
+<strong>[종속변수 (결과)]</strong>
+• 변수명: _____________________
+• 정의: _____________________
+• 측정 단위: _____________________
+• 측정 방법: _____________________
+
+<strong>[통제 변수]</strong>
+• _____________________를 일정하게 유지한다.
+• _____________________는 제외한다.
+            </div>
+            
+            <div class="example-box">
+                <h4>게임-수면 주제의 변수 정의</h4>
+                
+                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px;">
+                    <p><strong>독립변수 (원인):</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>변수명:</strong> 평일 하루 평균 게임 플레이 시간</li>
+                        <li><strong>정의:</strong> 월요일부터 금요일까지 하루에 게임을 하는 시간의 평균</li>
+                        <li><strong>측정 단위:</strong> 분</li>
+                        <li><strong>측정 방법:</strong> 스마트폰 스크린타임 기능 또는 자가 보고식 설문</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>종속변수 (결과):</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>변수명:</strong> 평일 하루 평균 수면 시간</li>
+                        <li><strong>정의:</strong> 잠든 시간부터 깬 시간까지의 평균 시간</li>
+                        <li><strong>측정 단위:</strong> 시간</li>
+                        <li><strong>측정 방법:</strong> 일주일간 수면 일기 작성 후 평균 계산</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>통제 변수:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>주말 데이터는 제외한다 (평일만 조사)</li>
+                        <li>시험 기간은 제외한다 (특수한 상황 배제)</li>
+                        <li>같은 학년(중3)만 조사한다</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 5 -->
+        <div class="section">
+            <div style="margin-bottom: 30px;">
+                <span class="section-number">5</span>
+                <span class="section-title">데이터 수집 계획</span>
+            </div>
+            
+            <div class="writing-guide">
+                <h4>✍️ 무엇을 쓰나요?</h4>
+                <ol style="margin-left: 20px;">
+                    <li>누구를 대상으로 조사할 것인가?</li>
+                    <li>몇 개의 데이터를 모을 것인가?</li>
+                    <li>언제 조사할 것인가?</li>
+                    <li>어떤 방법으로 조사할 것인가?</li>
+                    <li>어떤 도구를 사용할 것인가?</li>
+                </ol>
+            </div>
+            
+            <div class="template-box">
+<strong>[연구 대상]</strong>
+• 대상: _____________________
+• 인원: 최소 ___명 (목표: ___명)
+• 선정 이유: _____________________
+
+<strong>[연구 기간]</strong>
+• 시작: ___년 ___월 ___일
+• 종료: ___년 ___월 ___일
+• 총 ___일
+
+<strong>[연구 방법]</strong>
+☐ 설문조사 (Google Forms)
+☐ 직접 측정 (실험)
+☐ 관찰 및 기록
+☐ 기존 자료 활용
+
+<strong>[구체적 절차]</strong>
+1단계: _____________________
+2단계: _____________________
+3단계: _____________________
+4단계: _____________________
+
+<strong>[사용 도구]</strong>
+• _____________________
+• _____________________
+            </div>
+            
+            <div class="example-box">
+                <h4>설문조사 방식의 데이터 수집 계획</h4>
+                
+                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px;">
+                    <p><strong>연구 대상:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>대상: ○○중학교 3학년 학생</li>
+                        <li>인원: 최소 25명 (목표: 30명)</li>
+                        <li>선정 이유: 같은 또래 청소년의 생활 패턴을 조사하기 위해</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>연구 기간:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>시작: 2024년 11월 18일</li>
+                        <li>종료: 2024년 11월 22일</li>
+                        <li>총 5일</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>연구 방법:</strong></p>
+                    <p style="margin-left: 20px; margin-top: 10px;">✓ 설문조사 (Google Forms)</p>
+                    
+                    <p style="margin-top: 20px;"><strong>구체적 절차:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>1단계: Google Forms로 설문지 제작 (11/13, 김민준 담당)</li>
+                        <li>2단계: 선생님 검토 및 수정 (11/14)</li>
+                        <li>3단계: QR 코드 생성 및 학급 친구들에게 공유 (11/15)</li>
+                        <li>4단계: 응답 독려 및 데이터 수집 (11/18-11/22)</li>
+                        <li>5단계: 응답 마감 및 데이터 다운로드 (11/22)</li>
+                    </ol>
+                    
+                    <p style="margin-top: 20px;"><strong>사용 도구:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Google Forms (설문 제작 및 배포)</li>
+                        <li>Google Sheets (자동 데이터 정리)</li>
+                        <li>QR 코드 생성기 (배포 편의)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4>실험 방식의 데이터 수집 계획</h4>
+                
+                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px;">
+                    <p><strong>연구 대상:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>대상: 우리 반 학생 (자원자)</li>
+                        <li>인원: 최소 20명 (목표: 25명)</li>
+                        <li>선정 이유: 직접 측정하기 위해 접근 가능한 인원</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>연구 기간:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>시작: 2024년 11월 18일</li>
+                        <li>종료: 2024년 11월 20일</li>
+                        <li>총 3일 (점심시간 활용)</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>연구 방법:</strong></p>
+                    <p style="margin-left: 20px; margin-top: 10px;">✓ 직접 측정 (실험)</p>
+                    
+                    <p style="margin-top: 20px;"><strong>구체적 절차:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>1단계: 측정 도구 준비 및 점검 (줄자, 악력계 등)</li>
+                        <li>2단계: 참여자 모집 및 일정 공지</li>
+                        <li>3단계: 점심시간에 과학실에서 측정 진행</li>
+                        <li>4단계: 측정 즉시 Google Sheets에 입력</li>
+                        <li>5단계: 모든 데이터 수집 완료 후 검토</li>
+                    </ol>
+                    
+                    <p style="margin-top: 20px;"><strong>사용 도구:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>줄자 (키 측정)</li>
+                        <li>악력계 (악력 측정)</li>
+                        <li>Google Sheets (데이터 기록)</li>
+                        <li>스톱워치 (시간 측정 필요시)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tips-box">
+                <h4>📊 데이터 수집 체크포인트</h4>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <div>최소 20개 이상의 데이터를 확보할 수 있나요?</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <div>2주 안에 모든 데이터를 수집할 수 있나요?</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <div>측정 방법이 구체적이고 명확한가요?</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <div>필요한 도구를 모두 구할 수 있나요?</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <div>역할 분담이 명확한가요?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 6 -->
+        <div class="section">
+            <div style="margin-bottom: 30px;">
+                <span class="section-number">6</span>
+                <span class="section-title">예상되는 어려움과 해결 방안</span>
+            </div>
+            
+            <div class="writing-guide">
+                <h4>✍️ 무엇을 쓰나요?</h4>
+                <p style="margin: 10px 0;">
+                데이터를 수집하면서 겪을 수 있는 문제와 그 해결책을 미리 생각해봐요.
+                </p>
+            </div>
+            
+            <div class="template-box">
+<strong>[예상되는 어려움]</strong>
+1. _____________________
+2. _____________________
+3. _____________________
+
+<strong>[해결 방안]</strong>
+1. _____________________
+2. _____________________
+3. _____________________
+            </div>
+            
+            <div class="example-box">
+                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px;">
+                    <p><strong>예상되는 어려움:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>설문 응답률이 낮을 수 있다</li>
+                        <li>정확한 게임 시간을 기억하지 못할 수 있다</li>
+                        <li>일부 학생들이 솔직하게 답하지 않을 수 있다</li>
+                    </ol>
+                    
+                    <p style="margin-top: 20px;"><strong>해결 방안:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>친구들에게 직접 부탁하고, 응답자에게 간식을 제공한다</li>
+                        <li>스마트폰 스크린타임 앱 캡처를 요청하여 정확성을 높인다</li>
+                        <li>익명으로 진행하고, 성적과 무관함을 강조한다</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FINAL CHECKLIST -->
+        <div class="final-checklist">
+            <h3>✅ 제출 전 최종 체크리스트</h3>
+            <ul>
+                <li>모든 섹션을 빠짐없이 작성했나요?</li>
+                <li>각 섹션이 3문장 이상으로 구체적으로 작성되었나요?</li>
+                <li>변수가 명확하게 정의되었나요?</li>
+                <li>가설이 예상 방향을 포함하고 있나요?</li>
+                <li>데이터 수집 절차가 단계별로 상세한가요?</li>
+                <li>맞춤법과 문장이 자연스러운가요?</li>
+                <li>모둠원 모두가 내용을 확인했나요?</li>
+                <li>파일 이름이 "○모둠_연구계획서"인가요?</li>
+            </ul>
+        </div>
+        
+        <div class="tips-box" style="margin-top: 40px;">
+            <h4>💻 Google Docs 협업 팁</h4>
+            <ol style="margin-left: 20px;">
+                <li><strong>실시간 작성:</strong> 모둠원이 동시에 다른 부분을 작성할 수 있어요</li>
+                <li><strong>댓글 기능:</strong> 의견을 나눌 때는 댓글을 활용하세요 (Ctrl+Alt+M)</li>
+                <li><strong>수정 제안:</strong> 확실하지 않으면 '제안 모드'로 작성하세요</li>
+                <li><strong>버전 기록:</strong> 파일 → 버전 기록에서 이전 내용 복구 가능</li>
+                <li><strong>자동 저장:</strong> 따로 저장 안 해도 자동으로 저장돼요!</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 50px; padding: 30px; background: #e8f0fe; border-radius: 12px; text-align: center;">
+            <h3 style="color: #1967d2; margin-bottom: 15px;">📤 제출 방법</h3>
+            <p style="line-height: 2;">
+                작성 완료 후 Google Classroom에 제출하세요!<br>
+                <strong style="color: #ea4335;">⏰ 마감: </strong> 
+                <span style="border-bottom: 2px solid #4285f4; padding: 5px;">
+                    ____년 ____월 ____일 ____시
+                </span>
+            </p>
+            <p style="margin-top: 20px; color: #5f6368;">
+                선생님이 검토 후 피드백을 드릴 거예요.<br>
+                수정이 필요하면 다시 작성할 수 있으니 걱정하지 마세요! 💪
+            </p>
+        </div>
+    </div>
+</body>
+</html>
